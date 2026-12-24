@@ -8,11 +8,11 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/core/Reveal";
 import { Counter } from "@/components/core/Counter";
 import { ScrubText } from "@/components/core/ScrubText";
 import { ParallaxImage } from "@/components/core/ParallaxImage";
-import { about, hero, portfolio, site } from "@/content/site";
+import { about, hero, portfolio, yearsOfHistory } from "@/content/site";
 import { boardroom, handshakeContract, tabletReview } from "@/assets/images";
 
 export default function HomePage() {
-  const years = new Date().getFullYear() - site.foundedYear;
+  const years = yearsOfHistory();
   return (
     <>
       <Hero />

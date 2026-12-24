@@ -4,21 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, type CSSProperties } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowUpRight, Calculator, PiggyBank, ShieldCheck, Sparkles } from "lucide-react";
-import { entryContribution, hero, site } from "@/content/site";
+import { ArrowUpRight, Calculator, PiggyBank, Sparkles } from "lucide-react";
+import { entryContribution, hero, site, yearsOfHistory } from "@/content/site";
 import { teamCelebration } from "@/assets/images";
 import { SplitHeading } from "@/components/core/SplitHeading";
 import { Magnetic } from "@/components/core/Magnetic";
 import { Marquee } from "@/components/core/Marquee";
 import { Flower } from "@/components/layout/Logo";
 
-const ticker = ["Aporte contractual", "Crédito de libre inversión", "Crédito educativo", "Crédito solidario", "Seguros", "Bienestar social", "Exento del 4×1000"];
+const ticker = ["Aporte contractual", "Crédito de libre inversión", "Seguros", "Bienestar social"];
 const cop = (v: number) => v.toLocaleString("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 
 /** Neobank-style hero: bold type, framed people photo and floating app cards. */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const years = new Date().getFullYear() - site.foundedYear;
+  const years = yearsOfHistory();
   const fee = entryContribution;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -82,14 +82,6 @@ export function Hero() {
               <p className="font-display text-3xl font-black tracking-tight text-ink">{years}</p>
               <p className="text-sm text-smoke">años de historia</p>
             </li>
-            <li>
-              <p className="font-display text-3xl font-black tracking-tight text-ink">4×1000</p>
-              <p className="text-sm text-smoke">exento en aportes</p>
-            </li>
-            <li>
-              <p className="font-display text-3xl font-black tracking-tight text-ink">60</p>
-              <p className="text-sm text-smoke">meses de plazo</p>
-            </li>
           </motion.ul>
         </motion.div>
 
@@ -144,21 +136,10 @@ export function Hero() {
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/10 text-sun"><PiggyBank className="h-5 w-5" /></span>
                 <div>
-                  <p className="text-xs text-silver">Aporte social de ingreso</p>
+                  <p className="text-xs text-silver">Aportes mínimos</p>
                   <p className="font-display text-xl font-black">{cop(fee)}</p>
                 </div>
               </div>
-              <p className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs text-silver">Pago único al ingresar</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.4, duration: 0.7 }}
-              className="shadow-app absolute -bottom-5 left-8 flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4"
-            >
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-leaf/15 text-leaf"><ShieldCheck className="h-4 w-4" /></span>
-              <span className="text-sm font-semibold text-ink">Seguro de vida incluido</span>
             </motion.div>
 
             <div className="absolute -right-6 -top-6 hidden sm:block">

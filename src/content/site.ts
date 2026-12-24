@@ -7,7 +7,13 @@ export const site = {
   shortName: "Multiamericas",
   legalName: "Cooperativa Multiactiva de Aporte y Crédito Las Américas — MULTIAMERICAS",
   url: "https://coopmultiamericas.com",
+  /** Year the cooperative was created. Used in founding copy, SEO and JSON-LD. */
   foundedYear: 1998,
+  /**
+   * Start of the history counted in “años de historia”.
+   * Cámara de Comercio de Armenia: matrícula 16 Mar 2012 (14 years in 2026).
+   */
+  historyYear: 2012,
   tagline:
     "Somos una entidad cooperativa de aporte y crédito comprometida en satisfacer con calidad y eficiencia las necesidades de nuestros asociados.",
   description:
@@ -29,6 +35,11 @@ export const site = {
   ],
 } as const;
 
+/** Calendar years of history shown in stats and about copy. */
+export function yearsOfHistory(now = new Date()) {
+  return now.getFullYear() - site.historyYear;
+}
+
 /**
  * Colombian monthly minimum wage (SMMLV) used by the simulator and admission fee.
  * 2026: $1.750.905 (Decretos 1469 y 1470 de 2025). Update every January.
@@ -46,8 +57,8 @@ export const hero = {
 };
 
 export const quickServices = [
-  { key: "aporte", title: "Aporte", text: "Ahorra con rendimientos y exento del 4×1000.", href: "/servicios#aportes" },
-  { key: "credito", title: "Crédito", text: "Libre inversión, educativo y solidario.", href: "/servicios#creditos" },
+  { key: "aporte", title: "Aporte", text: "Ahorra con rendimientos.", href: "/servicios#aportes" },
+  { key: "credito", title: "Crédito", text: "Libre inversión.", href: "/servicios#creditos" },
   { key: "portal", title: "Portal transaccional", text: "Consulta tus productos en línea.", href: "/atencion" },
   { key: "bienestar", title: "Bienestar social", text: "Educación, recreación y solidaridad.", href: "/asociarme#beneficios" },
   { key: "pagos", title: "Canales de pago", text: "Paga tus aportes y cuotas fácilmente.", href: "/atencion" },
@@ -55,8 +66,9 @@ export const quickServices = [
 ] as const;
 
 export const about = {
-  intro:
-    "Somos una cooperativa creada en 1998, con más de dos décadas de actividad en el sector cooperativo, aportando a nuestra sociedad colaboración mutua y equitativa para construir, solidariamente, una sociedad más justa.",
+  get intro() {
+    return `Somos una cooperativa creada en ${site.foundedYear}, con ${yearsOfHistory()} años de historia en el sector cooperativo, aportando a nuestra sociedad colaboración mutua y equitativa para construir, solidariamente, una sociedad más justa.`;
+  },
   mission:
     "Contribuimos al mejoramiento de la calidad de vida y al bienestar del asociado y su grupo familiar, brindando aporte y crédito con calidad y fundamentando nuestro actuar en los principios y valores cooperativos como parte integral de nuestra cultura organizacional.",
   vision:

@@ -13,7 +13,7 @@ Concepto visual: **Cálido y solidario** — verde café, rojo pétalo, sol y ar
 - Aporte social de ingreso calculado automáticamente (5% del SMMLV)
 - Los 7 principios cooperativos como tarjetas que se apilan con el scroll
 - Requisitos, derechos y deberes en tabs animados; beneficios; tabla de documentos
-- Años de trayectoria calculados automáticamente (desde 1998)
+- Años de historia calculados automáticamente (desde 2012; la cooperativa se creó en 1998)
 
 **Páginas:** `/` · `/quienes-somos` · `/servicios` · `/simulador` · `/asociarme` · `/atencion` · `/privacidad`
 
