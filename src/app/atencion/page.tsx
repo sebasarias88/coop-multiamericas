@@ -55,7 +55,7 @@ export default function ServicePage() {
             </RevealGroup>
           </div>
         </div>
-        <Reveal delay={0.1} className="shadow-app rounded-[32px] border border-line bg-white p-7 md:p-12">
+        <Reveal delay={0.1} className="shadow-app rounded-[32px] lg:sticky lg:top-28 lg:self-start border border-line bg-white p-7 md:p-12">
           <h2 className="mb-8 font-display text-3xl font-black tracking-tight text-ink md:text-4xl">Escríbenos</h2>
           <ContactForm whatsapp={site.whatsapp} />
         </Reveal>

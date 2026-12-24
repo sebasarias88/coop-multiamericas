@@ -1,8 +1,8 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Hero } from "@/components/sections/home/Hero";
 import { QuickServices, PrinciplesStack, ValuesRow, Eyebrow, Title } from "@/components/sections/Blocks";
-import { Simulator } from "@/components/sections/Simulator";
 import { MembershipCta } from "@/components/sections/MembershipCta";
 import { Reveal, RevealGroup, RevealItem } from "@/components/core/Reveal";
 import { Counter } from "@/components/core/Counter";
@@ -10,6 +10,9 @@ import { ScrubText } from "@/components/core/ScrubText";
 import { ParallaxImage } from "@/components/core/ParallaxImage";
 import { about, hero, portfolio, yearsOfHistory } from "@/content/site";
 import { boardroom, handshakeContract, tabletReview } from "@/assets/images";
+
+// Still server-rendered, but its code ships in its own chunk so the first load stays light.
+const Simulator = dynamic(() => import("@/components/sections/Simulator").then((m) => m.Simulator));
 
 export default function HomePage() {
   const years = yearsOfHistory();

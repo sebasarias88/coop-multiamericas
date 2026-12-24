@@ -72,17 +72,6 @@ export function Hero() {
               <Calculator className="h-5 w-5" /> Simular mi crédito
             </Link>
           </motion.div>
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6"
-          >
-            <li>
-              <p className="font-display text-3xl font-black tracking-tight text-ink">{years}</p>
-              <p className="text-sm text-smoke">años de historia</p>
-            </li>
-          </motion.ul>
         </motion.div>
 
         {/* Visual */}
@@ -142,6 +131,17 @@ export function Hero() {
               </div>
             </motion.div>
 
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.4, duration: 0.7 }}
+              className="shadow-app absolute -bottom-5 left-4 flex items-center gap-3 rounded-full bg-white py-2.5 pl-3 pr-6 sm:left-8"
+            >
+              <Flower className="h-9 w-9" />
+              <span className="font-display text-3xl font-black leading-none tracking-tight text-ink">{years}</span>
+              <span className="text-sm font-semibold leading-tight text-graphite">años de historia</span>
+            </motion.div>
+
             <div className="absolute -right-6 -top-6 hidden sm:block">
               <Flower className="spin-slow h-20 w-20 drop-shadow-xl" />
             </div>
@@ -150,9 +150,9 @@ export function Hero() {
       </div>
 
       <div className="relative -rotate-1 bg-brand py-5">
-        <Marquee speed={36}>
-          {ticker.map((t) => (
-            <span key={t} className="mx-6 inline-flex items-center gap-6 font-display text-2xl font-black tracking-tight text-white md:text-3xl">
+        <Marquee speed={42}>
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i} className="mx-6 inline-flex items-center gap-6 font-display text-2xl font-black tracking-tight text-white md:text-3xl">
               {t}
               <Flower className="h-6 w-6 [&_circle]:fill-brand [&_ellipse]:fill-white" />
             </span>

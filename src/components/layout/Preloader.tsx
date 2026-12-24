@@ -34,7 +34,7 @@ export function Preloader() {
       setVisible(false);
       window.__lenis?.start();
       markIntroDone();
-    }, 1300);
+    }, 850);
     return () => clearTimeout(t);
   }, []);
 
@@ -46,7 +46,7 @@ export function Preloader() {
           aria-hidden
           exit={{ clipPath: "circle(0% at 50% 50%)" }}
           initial={{ clipPath: "circle(150% at 50% 50%)" }}
-          transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           className="preloader-root fixed inset-0 z-[200] grid place-items-center bg-ink max-md:hidden"
         >
           <div className="flex flex-col items-center gap-8">
@@ -62,16 +62,16 @@ export function Preloader() {
                   transform={`rotate(${p.rotate})`}
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.15 + i * 0.18, duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
+                  transition={{ delay: 0.05 + i * 0.1, duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
                   style={{ transformOrigin: "0px 0px" }}
                 />
               ))}
-              <motion.circle r="7" fill="#FFFFFF" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.8 }} />
+              <motion.circle r="7" fill="#FFFFFF" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 }} />
             </motion.svg>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.7 }}
+              transition={{ delay: 0.35, duration: 0.4 }}
               className="font-display text-2xl font-black text-snow"
             >
               Juntos crecemos.

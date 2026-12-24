@@ -72,7 +72,7 @@ function CreditSimulator() {
 
   return (
     <div className="grid lg:grid-cols-[1fr_1.1fr]">
-      <div className="space-y-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
+      <div className="flex flex-col justify-between gap-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
         <div>
           <h3 className="font-display text-2xl font-black tracking-[-0.03em] text-ink md:text-3xl">{line.title}</h3>
           <p className="mt-3 text-sm leading-relaxed text-graphite">
@@ -163,7 +163,7 @@ function SavingsSimulator() {
 
   return (
     <div className="grid lg:grid-cols-[1fr_1.1fr]">
-      <div className="space-y-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
+      <div className="flex flex-col justify-between gap-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
         <p className="text-sm leading-relaxed text-graphite">
           <strong className="text-ink">Aporte contractual.</strong> Ahorra una cuota pactada durante un período y retírala al final con sus intereses.
         </p>

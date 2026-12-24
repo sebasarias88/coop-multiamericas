@@ -1,35 +1,32 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { cn } from "@/lib/cn";
+import { useMotionValueEvent, useScroll } from "motion/react";
+
+const DIM = 0.15;
+/** How many words are mid-fade at the same time. */
+const SPREAD = 5;
 
 /** A paragraph whose words light up one by one as the user scrolls through it. */
-export function ScrubText({ text, className, dimClassName = "opacity-15" }: { text: string; className?: string; dimClassName?: string }) {
+export function ScrubText({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.5"] });
 
-  useGSAP(
-    () => {
-      const words = ref.current?.querySelectorAll("[data-w]");
-      if (!words?.length) return;
-      gsap.fromTo(
-        words,
-        { opacity: 0.15 },
-        {
-          opacity: 1,
-          stagger: 0.1,
-          ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top 80%", end: "bottom 45%", scrub: true },
-        },
-      );
-    },
-    { scope: ref },
-  );
+  // Writes straight to the DOM: no React re-render while scrolling.
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const words = ref.current?.children;
+    if (!words) return;
+    const head = v * (words.length + SPREAD);
+    for (let i = 0; i < words.length; i++) {
+      const lit = Math.min(1, Math.max(0, (head - i) / SPREAD));
+      (words[i] as HTMLElement).style.opacity = String(DIM + (1 - DIM) * lit);
+    }
+  });
 
   return (
-    <p ref={ref} className={cn(className)}>
+    <p ref={ref} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} data-w className={dimClassName}>
+        <span key={i} className="opacity-15 motion-reduce:opacity-100!">
           {w}{" "}
         </span>
       ))}

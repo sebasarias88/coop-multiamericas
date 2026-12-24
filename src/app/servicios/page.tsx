@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { officeMeeting } from "@/assets/images";
 import Link from "next/link";
-import { Check, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Car, Check, FileCheck2, HeartPulse, ShieldCheck } from "lucide-react";
 import { portfolio } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow, Title } from "@/components/sections/Blocks";
@@ -13,13 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/servicios" },
 };
 
+const insuranceIcons = [Car, HeartPulse, FileCheck2];
+
 export default function ServicesPage() {
   return (
     <>
       <PageHero image={officeMeeting} label="Portafolio de servicios" lines={["Diseñado para ti", { text: "y tu familia.", className: "text-brand" }]} intro={portfolio.intro} />
 
       <section id="aportes" className="mx-auto max-w-[1320px] scroll-mt-28 px-6 py-28 md:px-10 md:py-36">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Eyebrow>Aportes</Eyebrow>
             <Title lines={[portfolio.contribution.title]} />
@@ -27,7 +29,7 @@ export default function ServicesPage() {
           </div>
           <RevealGroup className="grid gap-3">
             {portfolio.contribution.benefits.map((b) => (
-              <RevealItem key={b} className="flex items-start gap-4 rounded-3xl bg-white p-6 max-md:border max-md:border-line max-md:p-5">
+              <RevealItem key={b} className="flex items-start gap-4 rounded-3xl border border-line bg-white p-5 md:p-6">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf"><Check className="h-5 w-5" /></span>
                 <span className="pt-2 font-semibold text-ink">{b}</span>
               </RevealItem>
@@ -67,13 +69,18 @@ export default function ServicesPage() {
       </section>
 
       <section className="mx-auto max-w-[1320px] px-6 py-28 md:px-10 md:py-36">
-        <Title className="mb-12" lines={["Requisitos y", { text: "documentos.", className: "text-brand" }]} />
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
-          <RevealGroup className="space-y-3">
-            {portfolio.creditRequirements.map((r) => (
-              <RevealItem key={r} className="rounded-3xl bg-white p-6 text-ink max-md:border max-md:border-line max-md:p-5">{r}</RevealItem>
-            ))}
-          </RevealGroup>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+          <div className="flex flex-col justify-between gap-10">
+            <Title lines={["Requisitos y", { text: "documentos.", className: "text-brand" }]} />
+            <RevealGroup className="space-y-3">
+              {portfolio.creditRequirements.map((r, i) => (
+                <RevealItem key={r} className="flex items-start gap-5 rounded-3xl bg-paper p-5 md:p-7">
+                  <span className="font-display text-3xl font-black leading-none tracking-tight text-brand">0{i + 1}</span>
+                  <span className="text-ink md:text-lg md:leading-snug">{r}</span>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
           <Reveal className="overflow-hidden rounded-[28px] border border-line bg-white">
             <table className="w-full text-left">
               <thead>
@@ -99,16 +106,23 @@ export default function ServicesPage() {
 
       <section className="mx-auto max-w-[1320px] px-6 pb-28 md:px-10 md:pb-36">
         <Reveal>
-          <div className="rounded-[40px] bg-brand p-8 text-white md:p-14">
-            <div className="flex items-center gap-3 text-white">
-              <ShieldCheck className="h-7 w-7" />
-              <p className="font-bold uppercase tracking-[0.16em]">Consorcio en Seguros.</p>
+          <div className="grid gap-10 rounded-[40px] bg-brand p-8 text-white md:p-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div>
+              <p className="flex items-center gap-3 font-bold uppercase tracking-[0.16em]">
+                <ShieldCheck className="h-7 w-7 shrink-0" /> Consorcio en Seguros
+              </p>
+              <h2 className="mt-6 font-display text-4xl font-black leading-[0.98] tracking-[-0.03em] md:text-6xl">Protege lo que más quieres.</h2>
             </div>
-            <h2 className="mt-6 font-display text-4xl font-black tracking-[-0.03em] text-white md:text-6xl">Protege lo que más quieres.</h2>
-            <ul className="mt-10 flex flex-wrap gap-3">
-              {portfolio.insurance.map((s) => (
-                <li key={s} className="rounded-full bg-white px-5 py-3 font-semibold text-brand">{s}</li>
-              ))}
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {portfolio.insurance.map((s, i) => {
+                const Icon = insuranceIcons[i % insuranceIcons.length];
+                return (
+                  <li key={s} className="flex items-center gap-4 rounded-3xl bg-white p-5 font-display text-lg font-black leading-tight tracking-[-0.02em] text-ink sm:min-h-[190px] sm:flex-col sm:items-start sm:justify-between sm:text-xl">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blush text-brand-deep"><Icon className="h-6 w-6" /></span>
+                    {s}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </Reveal>

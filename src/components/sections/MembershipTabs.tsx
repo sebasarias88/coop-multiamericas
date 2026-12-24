@@ -50,7 +50,7 @@ export function MembershipTabs() {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.04 }}
-              className="flex items-start gap-4 rounded-3xl bg-white p-6 max-md:border max-md:border-line max-md:p-5"
+              className="flex items-start gap-4 rounded-3xl border border-line bg-white p-5 md:p-6 md:last:odd:col-span-2"
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf"><Check className="h-4 w-4" /></span>
               <span className="pt-1.5 text-ink">{it}</span>

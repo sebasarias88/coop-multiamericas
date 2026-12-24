@@ -3,7 +3,6 @@ import "./globals.css";
 import { fontVariables } from "./fonts";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/core/SmoothScroll";
-import { Cursor } from "@/components/core/Cursor";
 import { ScrollProgress } from "@/components/core/ScrollProgress";
 import { WhatsAppButton } from "@/components/core/WhatsAppButton";
 import { Header } from "@/components/layout/Header";
@@ -61,7 +60,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <Preloader />
         <ScrollProgress />
-        <Cursor />
         <Header />
         <main id="main">{children}</main>
         <Footer />
