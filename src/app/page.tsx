@@ -23,10 +23,9 @@ export default function HomePage() {
           <div>
             <Eyebrow className="text-brand-soft">Gracias por ser parte</Eyebrow>
             <ScrubText text={hero.message} className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white md:text-5xl" />
-            <RevealGroup className="mt-14 grid grid-cols-3 gap-px overflow-hidden rounded-[28px] bg-white/10">
+            <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-white/10">
               {[
                 { n: years, l: "años de historia" },
-                { n: 3, l: "líneas de crédito" },
                 { n: 7, l: "principios cooperativos" },
               ].map((x) => (
                 <RevealItem key={x.l} className="bg-ink p-5 md:p-8">

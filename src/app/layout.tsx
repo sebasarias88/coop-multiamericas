@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
-  keywords: ["cooperativa", "aporte y crédito", "crédito de libre inversión", "crédito educativo", "ahorro", "Bogotá", "Multiamericas"],
+  keywords: ["cooperativa", "aporte y crédito", "crédito de libre inversión", "ahorro", "Bogotá", "Multiamericas"],
   openGraph: {
     type: "website",
     locale: "es_CO",

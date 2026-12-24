@@ -43,8 +43,7 @@ function RateInput({ id, label, value, onChange, suffix }: { id: string; label: 
   );
 }
 
-/** Only the free-investment line is offered in the simulator. */
-const line = portfolio.credits.find((c) => c.key === "libre")!;
+const line = portfolio.credit;
 
 function CreditSimulator() {
   const maxAmount = line.maxSmmlv * smmlv.value;
@@ -166,7 +165,7 @@ function SavingsSimulator() {
     <div className="grid lg:grid-cols-[1fr_1.1fr]">
       <div className="space-y-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
         <p className="text-sm leading-relaxed text-graphite">
-          <strong className="text-ink">Aporte contractual.</strong> Ahorra una cuota pactada durante un período y retírala al final con sus intereses, exento del 4×1000.
+          <strong className="text-ink">Aporte contractual.</strong> Ahorra una cuota pactada durante un período y retírala al final con sus intereses.
         </p>
         <Slider id="monthly" label="Aporte mensual" value={monthly} min={50_000} max={3_000_000} step={10_000} onChange={setMonthly} display={cop(monthly)} />
         <Slider id="smonths" label="Período" value={months} min={3} max={60} step={1} onChange={setMonths} display={`${months} meses`} />
