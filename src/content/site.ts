@@ -70,7 +70,7 @@ export const about = {
   mission:
     "Contribuimos al mejoramiento de la calidad de vida y al bienestar del asociado y su grupo familiar, brindando aporte y crédito con calidad y fundamentando nuestro actuar en los principios y valores cooperativos como parte integral de nuestra cultura organizacional.",
   vision:
-    "En 2028 seremos líderes entre las cooperativas de aporte y crédito, reconocidos como una organización eficiente que mejora la calidad de vida del asociado y su grupo familiar, con base en los principios y valores cooperativos.",
+    "En 2030 seremos líderes entre las cooperativas de aporte y crédito, reconocidos como una organización eficiente que mejora la calidad de vida del asociado y su grupo familiar, con base en los principios y valores cooperativos.",
   principles: [
     "Adhesión libre, voluntaria, abierta y responsable.",
     "Participación económica de los asociados en justicia y equidad.",

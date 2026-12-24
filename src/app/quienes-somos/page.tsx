@@ -22,7 +22,7 @@ export default function AboutPage() {
             <p className="mt-8 font-display text-2xl font-bold leading-snug text-snow md:text-3xl">{about.mission}</p>
           </RevealItem>
           <RevealItem className="rounded-[36px] bg-brand p-10 text-white md:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Visión 2028</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Visión 2030</p>
             <p className="mt-8 font-display text-2xl font-bold leading-snug text-white md:text-3xl">{about.vision}</p>
           </RevealItem>
         </RevealGroup>

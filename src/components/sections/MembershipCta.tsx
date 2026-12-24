@@ -18,9 +18,8 @@ export function MembershipCta() {
               </h2>
             </div>
             <div className="rounded-[28px] bg-white/10 p-6 backdrop-blur md:p-8">
-              <p className="text-sm font-semibold text-white/80">Aporte social de ingreso</p>
+              <p className="text-sm font-semibold text-white/80">Aportes mínimos</p>
               <p className="mt-1 font-display text-5xl font-black">{fee}</p>
-              <p className="mt-2 text-sm text-white/70">Pago único al ingresar. La cuota de admisión la reglamenta el Consejo de Administración.</p>
               <Link href="/asociarme" className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-bold text-brand transition-transform hover:scale-[1.03]">
                 Ver requisitos <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
               </Link>
