@@ -14,7 +14,7 @@ export function MembershipCta() {
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Asóciate</p>
               <h2 className="mt-4 font-display text-4xl font-black leading-[0.98] tracking-[-0.03em] md:text-6xl">
-                Empieza con tu aporte social y disfruta todos los beneficios.
+                Empieza con tus aportes mínimos y disfruta todos los beneficios.
               </h2>
             </div>
             <div className="rounded-[28px] bg-white/10 p-6 backdrop-blur md:p-8">

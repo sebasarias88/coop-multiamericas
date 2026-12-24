@@ -10,7 +10,7 @@ Concepto visual: **Cálido y solidario** — verde café, rojo pétalo, sol y ar
 - Hero con **paisaje cafetero en capas** (parallax con scroll y mouse, niebla, sol)
 - **Insignia “Abierto ahora / Cerrado”** en vivo según la hora de Colombia
 - **Simulador real de crédito** (libre inversión — sistema francés con gráfica capital/intereses) **y de ahorro** (aporte contractual) — llena la página “Simuladores” que estaba vacía
-- Aporte social de ingreso calculado automáticamente (5% del SMMLV)
+- Aportes mínimos configurables en `src/content/site.ts` (`entryContribution`)
 - Los 7 principios cooperativos como tarjetas que se apilan con el scroll
 - Requisitos, derechos y deberes en tabs animados; beneficios; tabla de documentos
 - Años de historia calculados automáticamente (desde 2012)

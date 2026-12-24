@@ -109,6 +109,19 @@ export const portfolio = {
     maxSmmlv: 60,
     maxMonths: 60,
   },
+  creditRequirements: [
+    "Llevar como mínimo un año laborando en la empresa, con contrato a término indefinido o independiente con flujo de caja permanente.",
+    "Presentar un codeudor que cumpla las mismas características del solicitante.",
+    "Si no tienes el ingreso o el tiempo en la empresa, debes cumplir los requisitos de estudiante no trabajador.",
+  ],
+  creditDocs: [
+    { doc: "Solicitud de afiliación", applicant: true, cosigner: false },
+    { doc: "Liquidación de matrícula (fotocopia)", applicant: true, cosigner: false },
+    { doc: "Solicitud de crédito diligenciada", applicant: true, cosigner: true },
+    { doc: "Documento de identidad (fotocopia)", applicant: true, cosigner: true },
+    { doc: "Carta laboral (original)", applicant: true, cosigner: true },
+    { doc: "Última colilla de pago", applicant: true, cosigner: true },
+  ],
   insurance: [
     "Seguros para vehículo",
     "Seguros de vida",
@@ -127,7 +140,7 @@ export const membership = {
     "Ser legalmente capaz, o menor de edad con 14 años cumplidos (o menor que se asocie a través de su representante legal).",
     "Comprobar buena conducta y gozar de buen crédito.",
     "Residir en Colombia.",
-    "Suscribir y pagar el aporte social de ingreso de $70.000, pagado en su totalidad al ingresar.",
+    "Suscribir y pagar los aportes mínimos de $70.000, pagados en su totalidad al ingresar.",
     "Pagar la cuota de admisión que reglamente el Consejo de Administración.",
   ],
   legal: [

@@ -67,6 +67,37 @@ export default function ServicesPage() {
       </section>
 
       <section className="mx-auto max-w-[1320px] px-6 py-28 md:px-10 md:py-36">
+        <Title className="mb-12" lines={["Requisitos y", { text: "documentos.", className: "text-brand" }]} />
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
+          <RevealGroup className="space-y-3">
+            {portfolio.creditRequirements.map((r) => (
+              <RevealItem key={r} className="rounded-3xl bg-white p-6 text-ink">{r}</RevealItem>
+            ))}
+          </RevealGroup>
+          <Reveal className="overflow-x-auto rounded-[28px] border border-line bg-white">
+            <table className="w-full min-w-[480px] text-left">
+              <thead>
+                <tr className="bg-paper text-sm uppercase tracking-wider text-smoke">
+                  <th className="px-6 py-4 font-bold">Documento</th>
+                  <th className="px-6 py-4 text-center font-bold">Solicitante</th>
+                  <th className="px-6 py-4 text-center font-bold">Codeudor(es)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {portfolio.creditDocs.map((d) => (
+                  <tr key={d.doc} className="border-t border-line">
+                    <td className="px-6 py-4 font-semibold text-ink">{d.doc}</td>
+                    <td className="px-6 py-4 text-center">{d.applicant ? <Check className="mx-auto h-5 w-5 text-leaf" aria-label="Sí" /> : <span className="text-smoke">—</span>}</td>
+                    <td className="px-6 py-4 text-center">{d.cosigner ? <Check className="mx-auto h-5 w-5 text-leaf" aria-label="Sí" /> : <span className="text-smoke">—</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1320px] px-6 pb-28 md:px-10 md:pb-36">
         <Reveal>
           <div className="rounded-[40px] bg-brand p-8 text-white md:p-14">
             <div className="flex items-center gap-3 text-white">
