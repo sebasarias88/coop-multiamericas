@@ -7,17 +7,15 @@ export const site = {
   shortName: "Multiamericas",
   legalName: "Cooperativa Multiactiva de Aporte y Crédito Las Américas — MULTIAMERICAS",
   url: "https://coopmultiamericas.com",
-  /** Year the cooperative was created. Used in founding copy, SEO and JSON-LD. */
-  foundedYear: 1998,
   /**
-   * Start of the history counted in “años de historia”.
-   * Cámara de Comercio de Armenia: matrícula 16 Mar 2012 (14 years in 2026).
+   * Year the cooperative was created (Cámara de Comercio de Armenia: matrícula 16 Mar 2012).
+   * Single source for founding copy, years of history, SEO and JSON-LD.
    */
-  historyYear: 2012,
+  foundedYear: 2012,
   tagline:
     "Somos una entidad cooperativa de aporte y crédito comprometida en satisfacer con calidad y eficiencia las necesidades de nuestros asociados.",
   description:
-    "Cooperativa de aporte y crédito en Bogotá, desde 1998. Aportes con beneficios, crédito de libre inversión, educativo y solidario, seguros y bienestar para el asociado y su familia.",
+    "Cooperativa de aporte y crédito en Bogotá, desde 2012. Aportes con beneficios, crédito de libre inversión, educativo y solidario, seguros y bienestar para el asociado y su familia.",
   phone: "+57 315 365 2532",
   phoneHref: "tel:+573153652532",
   whatsapp: "573153652532",
@@ -37,7 +35,7 @@ export const site = {
 
 /** Calendar years of history shown in stats and about copy. */
 export function yearsOfHistory(now = new Date()) {
-  return now.getFullYear() - site.historyYear;
+  return now.getFullYear() - site.foundedYear;
 }
 
 /**
