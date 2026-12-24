@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens: Cooperativa Multiamericas — "Banca moderna roja" ---------- */
+/* ---------- Design tokens: Coopmultiamericas — "Banca moderna roja" ---------- */
 @theme {
   --color-brand: #e3262e;
   --color-brand-soft: #ff4d55;
@@ -179,6 +179,9 @@ input[type="range"]::-moz-range-thumb {
 /* Touch devices use native scrolling (Lenis is disabled there). */
 @media (pointer: coarse) {
   html { scroll-behavior: smooth; }
+  /* Bigger slider thumbs for fingers. */
+  input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; }
+  input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; }
   /* The animated grain layer costs a lot of GPU time on phones. */
   .grain::after { display: none; }
 }

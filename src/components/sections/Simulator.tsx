@@ -23,9 +23,9 @@ function Slider({ id, label, value, min, max, step, onChange, display }: { id: s
 
 function RateInput({ id, label, value, onChange, suffix }: { id: string; label: string; value: number; onChange: (v: number) => void; suffix: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl bg-paper px-5 py-4">
+    <div className="flex items-center justify-between gap-4 rounded-2xl bg-paper px-4 py-4 sm:px-5">
       <label htmlFor={id} className="text-sm font-semibold text-graphite">{label}</label>
-      <span className="flex items-center gap-1 font-display font-bold text-ink">
+      <span className="flex shrink-0 items-center gap-1 whitespace-nowrap font-display font-bold text-ink">
         <input
           id={id}
           type="number"
@@ -93,19 +93,19 @@ function CreditSimulator() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
-              className="mt-2 font-display text-5xl font-black tracking-tight text-snow md:text-7xl"
+              className="mt-2 font-display text-[clamp(1.9rem,9.6vw,3rem)] font-black tracking-tight text-snow md:text-7xl"
             >
               {cop(payment)}
             </motion.p>
           </AnimatePresence>
-          <dl className="mt-8 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-white/5 p-5">
+          <dl className="mt-8 grid gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Total a pagar</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-snow md:text-2xl">{cop(total)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-snow sm:text-xl md:text-2xl">{cop(total)}</dd>
             </div>
-            <div className="rounded-2xl bg-white/5 p-5">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Intereses</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-brand-soft md:text-2xl">{cop(interest)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-brand-soft sm:text-xl md:text-2xl">{cop(interest)}</dd>
             </div>
           </dl>
         </div>
@@ -174,15 +174,15 @@ function SavingsSimulator() {
       <div className="theme-dark flex flex-col justify-between gap-8 bg-ink p-6 md:p-10">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-silver">Al final del período recibirías</p>
-          <p className="mt-2 font-display text-5xl font-black tracking-tight text-snow md:text-7xl">{cop(final)}</p>
-          <dl className="mt-8 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-white/5 p-5">
+          <p className="mt-2 font-display text-[clamp(1.9rem,9.6vw,3rem)] font-black tracking-tight text-snow md:text-7xl">{cop(final)}</p>
+          <dl className="mt-8 grid gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Tus aportes</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-snow md:text-2xl">{cop(deposited)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-snow sm:text-xl md:text-2xl">{cop(deposited)}</dd>
             </div>
-            <div className="rounded-2xl bg-white/5 p-5">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Rendimientos</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-brand-soft md:text-2xl">{cop(final - deposited)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-brand-soft sm:text-xl md:text-2xl">{cop(final - deposited)}</dd>
             </div>
           </dl>
         </div>

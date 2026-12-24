@@ -27,7 +27,7 @@ export default function ServicesPage() {
           </div>
           <RevealGroup className="grid gap-3">
             {portfolio.contribution.benefits.map((b) => (
-              <RevealItem key={b} className="flex items-start gap-4 rounded-3xl bg-white p-6">
+              <RevealItem key={b} className="flex items-start gap-4 rounded-3xl bg-white p-6 max-md:border max-md:border-line max-md:p-5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf"><Check className="h-5 w-5" /></span>
                 <span className="pt-2 font-semibold text-ink">{b}</span>
               </RevealItem>
@@ -71,24 +71,24 @@ export default function ServicesPage() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
           <RevealGroup className="space-y-3">
             {portfolio.creditRequirements.map((r) => (
-              <RevealItem key={r} className="rounded-3xl bg-white p-6 text-ink">{r}</RevealItem>
+              <RevealItem key={r} className="rounded-3xl bg-white p-6 text-ink max-md:border max-md:border-line max-md:p-5">{r}</RevealItem>
             ))}
           </RevealGroup>
-          <Reveal className="overflow-x-auto rounded-[28px] border border-line bg-white">
-            <table className="w-full min-w-[480px] text-left">
+          <Reveal className="overflow-hidden rounded-[28px] border border-line bg-white">
+            <table className="w-full text-left">
               <thead>
-                <tr className="bg-paper text-sm uppercase tracking-wider text-smoke">
-                  <th className="px-6 py-4 font-bold">Documento</th>
-                  <th className="px-6 py-4 text-center font-bold">Solicitante</th>
-                  <th className="px-6 py-4 text-center font-bold">Codeudor(es)</th>
+                <tr className="bg-paper text-xs text-smoke sm:text-sm sm:uppercase sm:tracking-wider">
+                  <th className="px-4 py-4 font-bold sm:px-6">Documento</th>
+                  <th className="px-2 py-4 text-center font-bold sm:px-6">Solicitante</th>
+                  <th className="px-2 py-4 text-center font-bold sm:px-6">Codeudor(es)</th>
                 </tr>
               </thead>
               <tbody>
                 {portfolio.creditDocs.map((d) => (
                   <tr key={d.doc} className="border-t border-line">
-                    <td className="px-6 py-4 font-semibold text-ink">{d.doc}</td>
-                    <td className="px-6 py-4 text-center">{d.applicant ? <Check className="mx-auto h-5 w-5 text-leaf" aria-label="Sí" /> : <span className="text-smoke">—</span>}</td>
-                    <td className="px-6 py-4 text-center">{d.cosigner ? <Check className="mx-auto h-5 w-5 text-leaf" aria-label="Sí" /> : <span className="text-smoke">—</span>}</td>
+                    <td className="px-4 py-4 text-sm font-semibold text-ink sm:px-6 sm:text-base">{d.doc}</td>
+                    <td className="px-2 py-4 text-center sm:px-6">{d.applicant ? <Check className="mx-auto h-5 w-5 text-leaf" aria-label="Sí" /> : <span className="text-smoke">—</span>}</td>
+                    <td className="px-2 py-4 text-center sm:px-6">{d.cosigner ? <Check className="mx-auto h-5 w-5 text-leaf" aria-label="Sí" /> : <span className="text-smoke">—</span>}</td>
                   </tr>
                 ))}
               </tbody>

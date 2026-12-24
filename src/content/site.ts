@@ -4,8 +4,8 @@
 
 export const site = {
   name: "Cooperativa Multiactiva Las Américas",
-  shortName: "Multiamericas",
-  legalName: "Cooperativa Multiactiva de Aporte y Crédito Las Américas — MULTIAMERICAS",
+  shortName: "Coopmultiamericas",
+  legalName: "Cooperativa Multiactiva de Aporte y Crédito Las Américas — COOPMULTIAMERICAS",
   url: "https://coopmultiamericas.com",
   /**
    * Year the cooperative was created (Cámara de Comercio de Armenia: matrícula 16 Mar 2012).
@@ -117,8 +117,8 @@ export const portfolio = {
     { doc: "Solicitud de afiliación", applicant: true, cosigner: true },
     { doc: "Solicitud de crédito diligenciada", applicant: true, cosigner: true },
     { doc: "Documento de identidad (fotocopia)", applicant: true, cosigner: true },
-    { doc: "Carta laboral (original)", applicant: true, cosigner: true },
-    { doc: "Última colilla de pago", applicant: true, cosigner: true },
+    { doc: "Carta laboral original (empleados)", applicant: true, cosigner: true },
+    { doc: "Última colilla de pago (empleados)", applicant: true, cosigner: true },
     { doc: "Extractos bancarios (independientes)", applicant: true, cosigner: true },
     { doc: "Visita de evaluación crediticia (independientes)", applicant: true, cosigner: true },
   ],
@@ -131,7 +131,7 @@ export const portfolio = {
 
 export const membership = {
   definition:
-    "Son asociados de MULTIAMERICAS las personas naturales y jurídicas que firmaron el acta de constitución, o que se adhirieron después, y que permanecen afiliadas y debidamente inscritas en el registro social.",
+    "Son asociados de COOPMULTIAMERICAS las personas naturales y jurídicas que firmaron el acta de constitución, o que se adhirieron después, y que permanecen afiliadas y debidamente inscritas en el registro social.",
   natural: [
     "Ser legalmente capaz, o menor de edad con 14 años cumplidos (o menor que se asocie a través de su representante legal).",
     "Comprobar buena conducta y gozar de buen crédito.",
@@ -173,7 +173,7 @@ export const membership = {
   ],
   benefits: {
     general: [
-      { title: "Seguro de vida “Grupo deudores”", text: "Cubre a los asociados y su grupo familiar y cancela el saldo adeudado a MULTIAMERICAS." },
+      { title: "Seguro de vida “Grupo deudores”", text: "Cubre a los asociados y su grupo familiar y cancela el saldo adeudado a COOPMULTIAMERICAS." },
     ],
     social: [
       { title: "Fondo de educación y capacitación", text: "Formación en cooperativismo, talleres y crecimiento personal y empresarial para asociados, directivos y empleados." },
@@ -185,7 +185,7 @@ export const membership = {
 
 export const service = {
   intro:
-    "Al comunicarte con un asesor de MULTIAMERICAS recibes asesoría personalizada en línea, con claridad en la información y calidad en la atención. Te evitas desplazarte hasta nuestras instalaciones.",
+    "Al comunicarte con un asesor de COOPMULTIAMERICAS recibes asesoría personalizada en línea, con claridad en la información y calidad en la atención. Te evitas desplazarte hasta nuestras instalaciones.",
   topics: [
     "Cómo vincularte como asociado o ahorrador",
     "Asesoría de productos y servicios",

@@ -13,7 +13,7 @@ export function Footer() {
           <div className="grid items-stretch lg:grid-cols-[1.4fr_1fr]">
             <div className="p-8 md:p-14">
               <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-white/70">Únete a la cooperativa</p>
-              <h2 className="mt-4 font-display text-4xl font-black leading-[0.95] tracking-[-0.045em] text-white md:text-7xl">
+              <h2 className="mt-4 font-display text-[clamp(1.85rem,9.2vw,2.25rem)] font-black leading-[0.95] tracking-[-0.045em] text-white md:text-7xl">
                 Sigamos construyendo un futuro próspero y solidario.
               </h2>
               <div className="mt-10 flex flex-wrap gap-3">
@@ -39,26 +39,26 @@ export function Footer() {
           </div>
           <div>
             <p className="mb-4 font-display text-xs font-bold uppercase tracking-[0.2em] text-brand-soft">Cooperativa</p>
-            <ul className="space-y-2 text-sm">
+            <ul className="grid grid-cols-2 gap-x-4 text-sm md:block md:space-y-2">
               {site.nav.map((n) => (
-                <li key={n.href}><Link href={n.href} className="text-silver hover:text-white">{n.label}</Link></li>
+                <li key={n.href}><Link href={n.href} className="block py-2 text-silver hover:text-white md:py-0">{n.label}</Link></li>
               ))}
             </ul>
           </div>
           <div>
             <p className="mb-4 font-display text-xs font-bold uppercase tracking-[0.2em] text-brand-soft">Contacto</p>
-            <address className="space-y-2 text-sm not-italic text-silver">
+            <address className="text-sm md:space-y-2 not-italic text-silver">
               <p>{site.address.city}, {site.address.country}</p>
-              <a href={site.phoneHref} className="block hover:text-white">{site.phone}</a>
-              <a href={`mailto:${site.emails.service}`} className="block break-all hover:text-white">{site.emails.service}</a>
-              <a href={`mailto:${site.emails.legal}`} className="block break-all hover:text-white">{site.emails.legal}</a>
+              <a href={site.phoneHref} className="block py-2 hover:text-white md:py-0">{site.phone}</a>
+              <a href={`mailto:${site.emails.service}`} className="block break-all py-2 hover:text-white md:py-0">{site.emails.service}</a>
+              <a href={`mailto:${site.emails.legal}`} className="block break-all py-2 hover:text-white md:py-0">{site.emails.legal}</a>
             </address>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-smoke md:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 pr-20 text-xs text-silver md:flex-row md:pr-0">
           <p>© {new Date().getFullYear()} {site.legalName}. Todos los derechos reservados.</p>
-          <Link href="/privacidad" className="hover:text-white">Política de tratamiento de datos personales · Términos</Link>
+          <Link href="/privacidad" className="py-2 hover:text-white md:py-0">Política de tratamiento de datos personales · Términos</Link>
         </div>
 
         <p aria-hidden className="pointer-events-none mt-10 select-none text-center font-display whitespace-nowrap text-[9.6vw] font-black leading-[0.8] tracking-[-0.06em] text-white/[0.05]">

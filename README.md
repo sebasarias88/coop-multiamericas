@@ -1,4 +1,4 @@
-# Cooperativa Multiactiva Las Américas (MULTIAMERICAS)
+# Cooperativa Multiactiva Las Américas (COOPMULTIAMERICAS)
 
 Sitio web de **coopmultiamericas.com**, reconstruido desde cero con el contenido del sitio original.
 

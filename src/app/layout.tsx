@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
-  keywords: ["cooperativa", "aporte y crédito", "crédito de libre inversión", "ahorro", "Bogotá", "Multiamericas"],
+  keywords: ["cooperativa", "aporte y crédito", "crédito de libre inversión", "ahorro", "Bogotá", "Coopmultiamericas"],
   openGraph: {
     type: "website",
     locale: "es_CO",
@@ -36,7 +36,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FinancialService",
   name: site.name,
-  alternateName: "MULTIAMERICAS",
+  alternateName: "COOPMULTIAMERICAS",
   url: site.url,
   telephone: site.phone,
   email: site.emails.service,

@@ -9,7 +9,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/core/Reveal";
 
 export const metadata: Metadata = {
   title: "Servicio al cliente",
-  description: "Línea confiable MULTIAMERICAS, correo y canales de atención de la cooperativa en Bogotá.",
+  description: "Línea confiable COOPMULTIAMERICAS, correo y canales de atención de la cooperativa en Bogotá.",
   alternates: { canonical: "/atencion" },
 };
 
@@ -27,7 +27,7 @@ export default function ServicePage() {
             <a href={site.phoneHref} className="mt-8 flex items-center gap-3 rounded-2xl bg-white/10 p-5 transition-colors hover:bg-white/15">
               <Phone className="h-6 w-6 text-brand-soft" />
               <span>
-                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-silver">Línea confiable MULTIAMERICAS</span>
+                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-silver">Línea confiable COOPMULTIAMERICAS</span>
                 <span className="font-display text-2xl font-black text-snow">{site.phone}</span>
               </span>
             </a>
@@ -41,7 +41,9 @@ export default function ServicePage() {
             <a href={`mailto:${site.emails.service}`} className="rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
               <Mail className="h-6 w-6 text-brand" />
               <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-smoke">Correo</p>
-              <p className="mt-1 break-all font-semibold text-ink">{site.emails.service}</p>
+              <p className="mt-1 break-words font-semibold text-ink">
+                {site.emails.service.split("@")[0]}<wbr />@{site.emails.service.split("@")[1]}
+              </p>
             </a>
           </Reveal>
           <div className="rounded-[32px] bg-paper p-8">
