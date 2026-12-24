@@ -43,10 +43,11 @@ function RateInput({ id, label, value, onChange, suffix }: { id: string; label: 
   );
 }
 
+/** Only the free-investment line is offered in the simulator. */
+const line = portfolio.credits.find((c) => c.key === "libre")!;
+
 function CreditSimulator() {
-  const [lineKey, setLineKey] = useState<(typeof portfolio.credits)[number]["key"]>("libre");
-  const line = portfolio.credits.find((c) => c.key === lineKey)!;
-  const maxAmount = Math.min(line.maxSmmlv, lineKey === "educativo" ? 20 : line.maxSmmlv) * smmlv.value;
+  const maxAmount = line.maxSmmlv * smmlv.value;
   const [amount, setAmount] = useState(10_000_000);
   const [months, setMonths] = useState(24);
   const [rate, setRate] = useState(simulatorDefaults.creditMonthlyRate);
@@ -73,26 +74,12 @@ function CreditSimulator() {
   return (
     <div className="grid lg:grid-cols-[1fr_1.1fr]">
       <div className="space-y-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
-        <div className="grid grid-cols-3 gap-2 rounded-full bg-paper p-1.5">
-          {portfolio.credits.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              aria-pressed={lineKey === c.key}
-              onClick={() => {
-                setLineKey(c.key);
-                setMonths((m) => Math.min(m, c.maxMonths));
-              }}
-              className={cn("relative rounded-full px-2 py-3 text-xs font-bold transition-colors sm:text-sm", lineKey === c.key ? "text-white" : "text-graphite hover:text-ink")}
-            >
-              {lineKey === c.key && <motion.span layoutId="credit-pill" className="absolute inset-0 rounded-full bg-ink" />}
-              <span className="relative">{c.title.replace("Crédito ", "").replace("de ", "")}</span>
-            </button>
-          ))}
+        <div>
+          <h3 className="font-display text-2xl font-black tracking-[-0.03em] text-ink md:text-3xl">{line.title}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-graphite">
+            <strong className="text-ink">{line.amount} · {line.term}.</strong> {line.text}
+          </p>
         </div>
-        <p className="text-sm leading-relaxed text-graphite">
-          <strong className="text-ink">{line.amount} · {line.term}.</strong> {line.text}
-        </p>
         <Slider id="amount" label="Monto" value={a} min={500_000} max={maxAmount} step={100_000} onChange={setAmount} display={cop(a)} />
         <Slider id="months" label="Plazo" value={n} min={1} max={line.maxMonths} step={1} onChange={setMonths} display={`${n} ${n === 1 ? "mes" : "meses"}`} />
         <RateInput id="rate" label="Tasa de referencia mes vencido" value={rate} onChange={setRate} suffix="% M.V." />
