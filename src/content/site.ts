@@ -125,11 +125,7 @@ export const portfolio = {
   insurance: [
     "Seguros para vehículo",
     "Seguros de vida",
-    "Seguros de salud",
-    "Portafolio de inversiones",
     "SOAT",
-    "Seguros para el hogar",
-    "Planes individuales y grupales",
   ],
 };
 
@@ -145,7 +141,7 @@ export const membership = {
   ],
   legal: [
     "Ser persona jurídica sin ánimo de lucro o entidad de derecho público que se adhiera a los estatutos.",
-    "Suscribir aportes sin superar el 49% del capital social.",
+    "Suscribir aportes del 10%.",
     "Presentar el acta del organismo que aprobó la vinculación.",
     "Acreditar existencia y representación legal.",
   ],
@@ -178,7 +174,6 @@ export const membership = {
   benefits: {
     general: [
       { title: "Seguro de vida “Grupo deudores”", text: "Cubre a los asociados y su grupo familiar y cancela el saldo adeudado a MULTIAMERICAS." },
-      { title: "Seguro de vida “Grupo aportes y crédito”", text: "Reconoce hasta dos veces los aportes sociales y demás ahorros del asociado en caso de muerte accidental." },
     ],
     social: [
       { title: "Fondo de educación y capacitación", text: "Formación en cooperativismo, talleres y crecimiento personal y empresarial para asociados, directivos y empleados." },

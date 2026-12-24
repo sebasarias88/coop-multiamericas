@@ -102,7 +102,7 @@ export default function ServicesPage() {
           <div className="rounded-[40px] bg-brand p-8 text-white md:p-14">
             <div className="flex items-center gap-3 text-white">
               <ShieldCheck className="h-7 w-7" />
-              <p className="font-bold uppercase tracking-[0.16em]">Consorcio en Seguros Ltda.</p>
+              <p className="font-bold uppercase tracking-[0.16em]">Consorcio en Seguros.</p>
             </div>
             <h2 className="mt-6 font-display text-4xl font-black tracking-[-0.03em] text-white md:text-6xl">Protege lo que más quieres.</h2>
             <ul className="mt-10 flex flex-wrap gap-3">
