@@ -4,14 +4,18 @@
 
 export const site = {
   name: "Cooperativa Multiactiva Las Américas",
-  shortName: "Multiamericas",
-  legalName: "Cooperativa Multiactiva de Aporte y Crédito Las Américas — MULTIAMERICAS",
+  shortName: "Coopmultiamericas",
+  legalName: "Cooperativa Multiactiva de Aporte y Crédito Las Américas — COOPMULTIAMERICAS",
   url: "https://coopmultiamericas.com",
-  foundedYear: 1998,
+  /**
+   * Year the cooperative was created (Cámara de Comercio de Armenia: matrícula 16 Mar 2012).
+   * Single source for founding copy, years of history, SEO and JSON-LD.
+   */
+  foundedYear: 2012,
   tagline:
     "Somos una entidad cooperativa de aporte y crédito comprometida en satisfacer con calidad y eficiencia las necesidades de nuestros asociados.",
   description:
-    "Cooperativa de aporte y crédito en Bogotá, desde 1998. Aportes con beneficios, crédito de libre inversión, educativo y solidario, seguros y bienestar para el asociado y su familia.",
+    "Cooperativa de aporte y crédito en Bogotá, desde 2012. Aportes con beneficios, crédito de libre inversión, seguros y bienestar para el asociado y su familia.",
   phone: "+57 315 365 2532",
   phoneHref: "tel:+573153652532",
   whatsapp: "573153652532",
@@ -28,6 +32,11 @@ export const site = {
     { href: "/atencion", label: "Atención" },
   ],
 } as const;
+
+/** Calendar years of history shown in stats and about copy. */
+export function yearsOfHistory(now = new Date()) {
+  return now.getFullYear() - site.foundedYear;
+}
 
 /**
  * Colombian monthly minimum wage (SMMLV) used by the simulator and admission fee.
@@ -46,8 +55,8 @@ export const hero = {
 };
 
 export const quickServices = [
-  { key: "aporte", title: "Aporte", text: "Ahorra con rendimientos y exento del 4×1000.", href: "/servicios#aportes" },
-  { key: "credito", title: "Crédito", text: "Libre inversión, educativo y solidario.", href: "/servicios#creditos" },
+  { key: "aporte", title: "Aporte", text: "Ahorra con rendimientos.", href: "/servicios#aportes" },
+  { key: "credito", title: "Crédito", text: "Libre inversión.", href: "/servicios#creditos" },
   { key: "portal", title: "Portal transaccional", text: "Consulta tus productos en línea.", href: "/atencion" },
   { key: "bienestar", title: "Bienestar social", text: "Educación, recreación y solidaridad.", href: "/asociarme#beneficios" },
   { key: "pagos", title: "Canales de pago", text: "Paga tus aportes y cuotas fácilmente.", href: "/atencion" },
@@ -55,12 +64,13 @@ export const quickServices = [
 ] as const;
 
 export const about = {
-  intro:
-    "Somos una cooperativa creada en 1998, con más de dos décadas de actividad en el sector cooperativo, aportando a nuestra sociedad colaboración mutua y equitativa para construir, solidariamente, una sociedad más justa.",
+  get intro() {
+    return `Somos una cooperativa creada en ${site.foundedYear}, con ${yearsOfHistory()} años de historia en el sector cooperativo, aportando a nuestra sociedad colaboración mutua y equitativa para construir, solidariamente, una sociedad más justa.`;
+  },
   mission:
     "Contribuimos al mejoramiento de la calidad de vida y al bienestar del asociado y su grupo familiar, brindando aporte y crédito con calidad y fundamentando nuestro actuar en los principios y valores cooperativos como parte integral de nuestra cultura organizacional.",
   vision:
-    "En 2028 seremos líderes entre las cooperativas de aporte y crédito, reconocidos como una organización eficiente que mejora la calidad de vida del asociado y su grupo familiar, con base en los principios y valores cooperativos.",
+    "En 2030 seremos líderes entre las cooperativas de aporte y crédito, reconocidos como una organización eficiente que mejora la calidad de vida del asociado y su grupo familiar, con base en los principios y valores cooperativos.",
   principles: [
     "Adhesión libre, voluntaria, abierta y responsable.",
     "Participación económica de los asociados en justicia y equidad.",
@@ -86,78 +96,52 @@ export const portfolio = {
     title: "Aporte contractual",
     text: "Deposita durante un período definido una cuantía pactada con la cooperativa y retírala al final del período con sus intereses. Las tasas de rendimiento las aprueba el Consejo de Administración de acuerdo con la tasa promedio del DTF y las del sector financiero, dentro de los parámetros de concentración de riesgo.",
     benefits: [
-      "Exento del cuatro por mil (4×1000).",
       "Inembargabilidad de los saldos hasta la cuantía máxima legal autorizada.",
       "Restitución del depósito a los herederos del titular fallecido, sin juicio de sucesión, hasta la cuantía máxima legal.",
       "Participación en actividades de promoción premiadas según el plan de incentivos.",
     ],
   },
-  credits: [
-    {
-      key: "libre",
-      title: "Crédito de libre inversión",
-      text: "Créditos de consumo para nuestros asociados, estudiados por el Comité de Crédito o el Consejo de Administración según su competencia.",
-      amount: "Hasta 60 SMMLV",
-      term: "Hasta 60 meses",
-      maxSmmlv: 60,
-      maxMonths: 60,
-    },
-    {
-      key: "educativo",
-      title: "Crédito educativo",
-      text: "Para la matrícula del asociado o de su grupo familiar, en condiciones favorables y a costos razonables. Posgrados, especializaciones y doctorados tienen el plazo normal del crédito de consumo.",
-      amount: "Hasta el 100% de la matrícula",
-      term: "Hasta 6 meses",
-      maxSmmlv: 60,
-      maxMonths: 6,
-    },
-    {
-      key: "solidario",
-      title: "Crédito solidario",
-      text: "Para atender una calamidad doméstica: situaciones fortuitas o de fuerza mayor que afecten la vida, la salud o los bienes del asociado o de su familia directa. Requiere estar al día en los aportes sociales.",
-      amount: "Hasta 8 SMMLV",
-      term: "Hasta 30 meses",
-      maxSmmlv: 8,
-      maxMonths: 30,
-    },
-  ],
-  educationRequirements: [
-    "Llevar como mínimo un año laborando en la empresa, con contrato a término indefinido o por igual plazo que el crédito.",
+  credit: {
+    title: "Crédito de libre inversión",
+    text: "Créditos de consumo para nuestros asociados, estudiados por el Comité de Crédito o el Consejo de Administración según su competencia.",
+    amount: "Hasta 60 SMMLV",
+    term: "Hasta 60 meses",
+    maxSmmlv: 60,
+    maxMonths: 60,
+  },
+  creditRequirements: [
+    "Llevar como mínimo un año laborando en la empresa, con contrato a término indefinido o independiente con flujo de caja permanente.",
     "Presentar un codeudor que cumpla las mismas características del solicitante.",
-    "Si no tienes el ingreso o el tiempo en la empresa, debes cumplir los requisitos de estudiante no trabajador.",
   ],
-  educationDocs: [
-    { doc: "Solicitud de afiliación", applicant: true, cosigner: false },
-    { doc: "Liquidación de matrícula (fotocopia)", applicant: true, cosigner: false },
+  creditDocs: [
+    { doc: "Solicitud de afiliación", applicant: true, cosigner: true },
     { doc: "Solicitud de crédito diligenciada", applicant: true, cosigner: true },
     { doc: "Documento de identidad (fotocopia)", applicant: true, cosigner: true },
-    { doc: "Carta laboral (original)", applicant: true, cosigner: true },
-    { doc: "Última colilla de pago", applicant: true, cosigner: true },
+    { doc: "Carta laboral original (empleados)", applicant: true, cosigner: true },
+    { doc: "Última colilla de pago (empleados)", applicant: true, cosigner: true },
+    { doc: "Extractos bancarios (independientes)", applicant: true, cosigner: true },
+    { doc: "Visita de evaluación crediticia (independientes)", applicant: true, cosigner: true },
   ],
   insurance: [
     "Seguros para vehículo",
     "Seguros de vida",
-    "Seguros de salud",
-    "Portafolio de inversiones",
     "SOAT",
-    "Seguros para el hogar",
-    "Planes individuales y grupales",
   ],
 };
 
 export const membership = {
   definition:
-    "Son asociados de MULTIAMERICAS las personas naturales y jurídicas que firmaron el acta de constitución, o que se adhirieron después, y que permanecen afiliadas y debidamente inscritas en el registro social.",
+    "Son asociados de COOPMULTIAMERICAS las personas naturales y jurídicas que firmaron el acta de constitución, o que se adhirieron después, y que permanecen afiliadas y debidamente inscritas en el registro social.",
   natural: [
     "Ser legalmente capaz, o menor de edad con 14 años cumplidos (o menor que se asocie a través de su representante legal).",
     "Comprobar buena conducta y gozar de buen crédito.",
     "Residir en Colombia.",
-    "Suscribir y pagar el aporte social de ingreso de $70.000, pagado en su totalidad al ingresar.",
+    "Suscribir y pagar los aportes mínimos de $70.000, pagados en su totalidad al ingresar.",
     "Pagar la cuota de admisión que reglamente el Consejo de Administración.",
   ],
   legal: [
     "Ser persona jurídica sin ánimo de lucro o entidad de derecho público que se adhiera a los estatutos.",
-    "Suscribir aportes sin superar el 49% del capital social.",
+    "Suscribir aportes del 10%.",
     "Presentar el acta del organismo que aprobó la vinculación.",
     "Acreditar existencia y representación legal.",
   ],
@@ -189,8 +173,7 @@ export const membership = {
   ],
   benefits: {
     general: [
-      { title: "Seguro de vida “Grupo deudores”", text: "Cubre a los asociados y su grupo familiar y cancela el saldo adeudado a MULTIAMERICAS." },
-      { title: "Seguro de vida “Grupo aportes y crédito”", text: "Reconoce hasta dos veces los aportes sociales y demás ahorros del asociado en caso de muerte accidental." },
+      { title: "Seguro de vida “Grupo deudores”", text: "Cubre a los asociados y su grupo familiar y cancela el saldo adeudado a COOPMULTIAMERICAS." },
     ],
     social: [
       { title: "Fondo de educación y capacitación", text: "Formación en cooperativismo, talleres y crecimiento personal y empresarial para asociados, directivos y empleados." },
@@ -202,7 +185,7 @@ export const membership = {
 
 export const service = {
   intro:
-    "Al comunicarte con un asesor de MULTIAMERICAS recibes asesoría personalizada en línea, con claridad en la información y calidad en la atención. Te evitas desplazarte hasta nuestras instalaciones.",
+    "Al comunicarte con un asesor de COOPMULTIAMERICAS recibes asesoría personalizada en línea, con claridad en la información y calidad en la atención. Te evitas desplazarte hasta nuestras instalaciones.",
   topics: [
     "Cómo vincularte como asociado o ahorrador",
     "Asesoría de productos y servicios",

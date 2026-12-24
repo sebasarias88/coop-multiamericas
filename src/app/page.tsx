@@ -1,18 +1,21 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Hero } from "@/components/sections/home/Hero";
 import { QuickServices, PrinciplesStack, ValuesRow, Eyebrow, Title } from "@/components/sections/Blocks";
-import { Simulator } from "@/components/sections/Simulator";
 import { MembershipCta } from "@/components/sections/MembershipCta";
 import { Reveal, RevealGroup, RevealItem } from "@/components/core/Reveal";
 import { Counter } from "@/components/core/Counter";
 import { ScrubText } from "@/components/core/ScrubText";
 import { ParallaxImage } from "@/components/core/ParallaxImage";
-import { about, hero, portfolio, site } from "@/content/site";
+import { about, hero, portfolio, yearsOfHistory } from "@/content/site";
 import { boardroom, handshakeContract, tabletReview } from "@/assets/images";
 
+// Still server-rendered, but its code ships in its own chunk so the first load stays light.
+const Simulator = dynamic(() => import("@/components/sections/Simulator").then((m) => m.Simulator));
+
 export default function HomePage() {
-  const years = new Date().getFullYear() - site.foundedYear;
+  const years = yearsOfHistory();
   return (
     <>
       <Hero />
@@ -23,10 +26,9 @@ export default function HomePage() {
           <div>
             <Eyebrow className="text-brand-soft">Gracias por ser parte</Eyebrow>
             <ScrubText text={hero.message} className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white md:text-5xl" />
-            <RevealGroup className="mt-14 grid grid-cols-3 gap-px overflow-hidden rounded-[28px] bg-white/10">
+            <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-white/10">
               {[
                 { n: years, l: "años de historia" },
-                { n: 3, l: "líneas de crédito" },
                 { n: 7, l: "principios cooperativos" },
               ].map((x) => (
                 <RevealItem key={x.l} className="bg-ink p-5 md:p-8">

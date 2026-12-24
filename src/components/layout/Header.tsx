@@ -47,7 +47,7 @@ export function Header() {
         <div
           className={cn(
             "mx-auto flex max-w-[1320px] items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 md:px-5",
-            light ? "bg-transparent" : "border border-line bg-snow/85 shadow-[0_10px_40px_-20px_rgba(23,58,44,0.35)] backdrop-blur-xl",
+            light ? "bg-transparent" : "border border-line bg-snow shadow-[0_10px_40px_-20px_rgba(17,17,19,0.35)]",
           )}
         >
           <Link href="/" aria-label="Cooperativa Las Américas — inicio">

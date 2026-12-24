@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 declare global {
   interface Window {
@@ -11,7 +10,7 @@ declare global {
 }
 
 /**
- * Global smooth scrolling powered by Lenis, synced with GSAP ScrollTrigger.
+ * Global smooth scrolling powered by Lenis.
  * Disabled automatically when the user prefers reduced motion.
  */
 export function SmoothScroll() {
@@ -25,13 +24,9 @@ export function SmoothScroll() {
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      autoRaf: true,
     });
     window.__lenis = lenis;
-
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
 
     // Smooth in-page anchor links
     const onClick = (e: MouseEvent) => {
@@ -48,7 +43,6 @@ export function SmoothScroll() {
 
     return () => {
       document.removeEventListener("click", onClick);
-      gsap.ticker.remove(tick);
       lenis.destroy();
       window.__lenis = undefined;
     };

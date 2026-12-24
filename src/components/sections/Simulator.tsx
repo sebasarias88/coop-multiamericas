@@ -23,9 +23,9 @@ function Slider({ id, label, value, min, max, step, onChange, display }: { id: s
 
 function RateInput({ id, label, value, onChange, suffix }: { id: string; label: string; value: number; onChange: (v: number) => void; suffix: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl bg-paper px-5 py-4">
+    <div className="flex items-center justify-between gap-4 rounded-2xl bg-paper px-4 py-4 sm:px-5">
       <label htmlFor={id} className="text-sm font-semibold text-graphite">{label}</label>
-      <span className="flex items-center gap-1 font-display font-bold text-ink">
+      <span className="flex shrink-0 items-center gap-1 whitespace-nowrap font-display font-bold text-ink">
         <input
           id={id}
           type="number"
@@ -43,10 +43,10 @@ function RateInput({ id, label, value, onChange, suffix }: { id: string; label: 
   );
 }
 
+const line = portfolio.credit;
+
 function CreditSimulator() {
-  const [lineKey, setLineKey] = useState<(typeof portfolio.credits)[number]["key"]>("libre");
-  const line = portfolio.credits.find((c) => c.key === lineKey)!;
-  const maxAmount = Math.min(line.maxSmmlv, lineKey === "educativo" ? 20 : line.maxSmmlv) * smmlv.value;
+  const maxAmount = line.maxSmmlv * smmlv.value;
   const [amount, setAmount] = useState(10_000_000);
   const [months, setMonths] = useState(24);
   const [rate, setRate] = useState(simulatorDefaults.creditMonthlyRate);
@@ -72,27 +72,13 @@ function CreditSimulator() {
 
   return (
     <div className="grid lg:grid-cols-[1fr_1.1fr]">
-      <div className="space-y-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
-        <div className="grid grid-cols-3 gap-2 rounded-full bg-paper p-1.5">
-          {portfolio.credits.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              aria-pressed={lineKey === c.key}
-              onClick={() => {
-                setLineKey(c.key);
-                setMonths((m) => Math.min(m, c.maxMonths));
-              }}
-              className={cn("relative rounded-full px-2 py-3 text-xs font-bold transition-colors sm:text-sm", lineKey === c.key ? "text-white" : "text-graphite hover:text-ink")}
-            >
-              {lineKey === c.key && <motion.span layoutId="credit-pill" className="absolute inset-0 rounded-full bg-ink" />}
-              <span className="relative">{c.title.replace("Crédito ", "").replace("de ", "")}</span>
-            </button>
-          ))}
+      <div className="flex flex-col justify-between gap-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
+        <div>
+          <h3 className="font-display text-2xl font-black tracking-[-0.03em] text-ink md:text-3xl">{line.title}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-graphite">
+            <strong className="text-ink">{line.amount} · {line.term}.</strong> {line.text}
+          </p>
         </div>
-        <p className="text-sm leading-relaxed text-graphite">
-          <strong className="text-ink">{line.amount} · {line.term}.</strong> {line.text}
-        </p>
         <Slider id="amount" label="Monto" value={a} min={500_000} max={maxAmount} step={100_000} onChange={setAmount} display={cop(a)} />
         <Slider id="months" label="Plazo" value={n} min={1} max={line.maxMonths} step={1} onChange={setMonths} display={`${n} ${n === 1 ? "mes" : "meses"}`} />
         <RateInput id="rate" label="Tasa de referencia mes vencido" value={rate} onChange={setRate} suffix="% M.V." />
@@ -107,19 +93,19 @@ function CreditSimulator() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
-              className="mt-2 font-display text-5xl font-black tracking-tight text-snow md:text-7xl"
+              className="mt-2 font-display text-[clamp(1.9rem,9.6vw,3rem)] font-black tracking-tight text-snow md:text-7xl"
             >
               {cop(payment)}
             </motion.p>
           </AnimatePresence>
-          <dl className="mt-8 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-white/5 p-5">
+          <dl className="mt-8 grid gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Total a pagar</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-snow md:text-2xl">{cop(total)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-snow sm:text-xl md:text-2xl">{cop(total)}</dd>
             </div>
-            <div className="rounded-2xl bg-white/5 p-5">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Intereses</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-brand-soft md:text-2xl">{cop(interest)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-brand-soft sm:text-xl md:text-2xl">{cop(interest)}</dd>
             </div>
           </dl>
         </div>
@@ -177,9 +163,9 @@ function SavingsSimulator() {
 
   return (
     <div className="grid lg:grid-cols-[1fr_1.1fr]">
-      <div className="space-y-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
+      <div className="flex flex-col justify-between gap-8 border-b border-line p-6 md:p-10 lg:border-b-0 lg:border-r">
         <p className="text-sm leading-relaxed text-graphite">
-          <strong className="text-ink">Aporte contractual.</strong> Ahorra una cuota pactada durante un período y retírala al final con sus intereses, exento del 4×1000.
+          <strong className="text-ink">Aporte contractual.</strong> Ahorra una cuota pactada durante un período y retírala al final con sus intereses.
         </p>
         <Slider id="monthly" label="Aporte mensual" value={monthly} min={50_000} max={3_000_000} step={10_000} onChange={setMonthly} display={cop(monthly)} />
         <Slider id="smonths" label="Período" value={months} min={3} max={60} step={1} onChange={setMonths} display={`${months} meses`} />
@@ -188,15 +174,15 @@ function SavingsSimulator() {
       <div className="theme-dark flex flex-col justify-between gap-8 bg-ink p-6 md:p-10">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-silver">Al final del período recibirías</p>
-          <p className="mt-2 font-display text-5xl font-black tracking-tight text-snow md:text-7xl">{cop(final)}</p>
-          <dl className="mt-8 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-white/5 p-5">
+          <p className="mt-2 font-display text-[clamp(1.9rem,9.6vw,3rem)] font-black tracking-tight text-snow md:text-7xl">{cop(final)}</p>
+          <dl className="mt-8 grid gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Tus aportes</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-snow md:text-2xl">{cop(deposited)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-snow sm:text-xl md:text-2xl">{cop(deposited)}</dd>
             </div>
-            <div className="rounded-2xl bg-white/5 p-5">
+            <div className="rounded-2xl bg-white/5 p-4 sm:p-5">
               <dt className="text-xs font-bold uppercase tracking-[0.14em] text-silver">Rendimientos</dt>
-              <dd className="mt-1 font-display text-xl font-bold text-brand-soft md:text-2xl">{cop(final - deposited)}</dd>
+              <dd className="mt-1 font-display text-[17px] font-bold text-brand-soft sm:text-xl md:text-2xl">{cop(final - deposited)}</dd>
             </div>
           </dl>
         </div>

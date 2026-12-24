@@ -3,7 +3,6 @@ import "./globals.css";
 import { fontVariables } from "./fonts";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/core/SmoothScroll";
-import { Cursor } from "@/components/core/Cursor";
 import { ScrollProgress } from "@/components/core/ScrollProgress";
 import { WhatsAppButton } from "@/components/core/WhatsAppButton";
 import { Header } from "@/components/layout/Header";
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
-  keywords: ["cooperativa", "aporte y crédito", "crédito de libre inversión", "crédito educativo", "ahorro", "Bogotá", "Multiamericas"],
+  keywords: ["cooperativa", "aporte y crédito", "crédito de libre inversión", "ahorro", "Bogotá", "Coopmultiamericas"],
   openGraph: {
     type: "website",
     locale: "es_CO",
@@ -36,7 +35,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FinancialService",
   name: site.name,
-  alternateName: "MULTIAMERICAS",
+  alternateName: "COOPMULTIAMERICAS",
   url: site.url,
   telephone: site.phone,
   email: site.emails.service,
@@ -61,7 +60,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <Preloader />
         <ScrollProgress />
-        <Cursor />
         <Header />
         <main id="main">{children}</main>
         <Footer />

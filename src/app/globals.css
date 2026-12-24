@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens: Cooperativa Multiamericas — "Banca moderna roja" ---------- */
+/* ---------- Design tokens: Coopmultiamericas — "Banca moderna roja" ---------- */
 @theme {
   --color-brand: #e3262e;
   --color-brand-soft: #ff4d55;
@@ -31,8 +31,6 @@
   --accent: var(--color-brand);
   --on-accent: #ffffff;
   --glow: rgba(227, 38, 46, 0.12);
-  --cursor: var(--color-brand);
-  --cursor-text: #ffffff;
   color-scheme: light;
 }
 
@@ -69,12 +67,6 @@ body {
 ::selection {
   background: var(--color-brand);
   color: #fff;
-}
-
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button {
-  cursor: none;
 }
 
 :focus-visible {
@@ -179,6 +171,9 @@ input[type="range"]::-moz-range-thumb {
 /* Touch devices use native scrolling (Lenis is disabled there). */
 @media (pointer: coarse) {
   html { scroll-behavior: smooth; }
+  /* Bigger slider thumbs for fingers. */
+  input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; }
+  input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; }
   /* The animated grain layer costs a lot of GPU time on phones. */
   .grain::after { display: none; }
 }
@@ -193,6 +188,15 @@ input[type="range"]::-moz-range-thumb {
 html[data-intro="done"] .split-word {
   animation: split-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+}
+/* Same reveal for headings further down: starts when the heading scrolls into view. */
+.split-word-view {
+  transform: translateY(115%) rotate(4deg);
+  opacity: 0;
+}
+[data-in="true"] .split-word-view {
+  animation: split-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
 }
 @keyframes split-in {
   to { transform: none; opacity: 1; }
@@ -211,7 +215,7 @@ html[data-intro="done"] .intro-fade {
   to { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .split-word, .intro-fade { transform: none; opacity: 1; animation: none !important; }
+  .split-word, .split-word-view, .intro-fade { transform: none; opacity: 1; animation: none !important; }
 }
 
 /* Page transition (template.tsx) */

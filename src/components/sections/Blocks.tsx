@@ -80,7 +80,7 @@ export function PrinciplesStack() {
         <li key={p} className="sticky" style={{ top: `${100 + i * 16}px` }}>
           <div className={cn("mb-6 flex min-h-[240px] flex-col gap-6 md:justify-between md:gap-8 rounded-[40px] p-8 shadow-[0_-24px_50px_-30px_rgba(0,0,0,0.45)] md:min-h-[300px] md:flex-row md:items-start md:p-12", styles[i])}>
             <span className="font-display text-8xl font-black leading-none tracking-[-0.06em] opacity-90 md:text-[10rem]">{String(i + 1).padStart(2, "0")}</span>
-            <p className="max-w-2xl font-display md:pt-6 text-2xl font-bold leading-snug tracking-[-0.02em] md:text-4xl">{p}</p>
+            <p className="w-full font-display md:w-[52%] md:pt-6 text-2xl font-bold leading-snug tracking-[-0.02em] md:text-4xl">{p}</p>
           </div>
         </li>
       ))}

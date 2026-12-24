@@ -1,4 +1,4 @@
-# Cooperativa Multiactiva Las Américas (MULTIAMERICAS)
+# Cooperativa Multiactiva Las Américas (COOPMULTIAMERICAS)
 
 Sitio web de **coopmultiamericas.com**, reconstruido desde cero con el contenido del sitio original.
 
@@ -9,11 +9,11 @@ Concepto visual: **Cálido y solidario** — verde café, rojo pétalo, sol y ar
 - Preloader con la **flor del logo que florece** (una vez por sesión)
 - Hero con **paisaje cafetero en capas** (parallax con scroll y mouse, niebla, sol)
 - **Insignia “Abierto ahora / Cerrado”** en vivo según la hora de Colombia
-- **Simulador real de crédito** (libre inversión, educativo, solidario — sistema francés con gráfica capital/intereses) **y de ahorro** (aporte contractual) — llena la página “Simuladores” que estaba vacía
-- Aporte social de ingreso calculado automáticamente (5% del SMMLV)
+- **Simulador real de crédito** (libre inversión — sistema francés con gráfica capital/intereses) **y de ahorro** (aporte contractual) — llena la página “Simuladores” que estaba vacía
+- Aportes mínimos configurables en `src/content/site.ts` (`entryContribution`)
 - Los 7 principios cooperativos como tarjetas que se apilan con el scroll
 - Requisitos, derechos y deberes en tabs animados; beneficios; tabla de documentos
-- Años de trayectoria calculados automáticamente (desde 1998)
+- Años de historia calculados automáticamente (desde 2012)
 
 **Páginas:** `/` · `/quienes-somos` · `/servicios` · `/simulador` · `/asociarme` · `/atencion` · `/privacidad`
 
@@ -21,7 +21,7 @@ Concepto visual: **Cálido y solidario** — verde café, rojo pétalo, sol y ar
 
 - **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
 - **Tailwind CSS 4** (tokens de diseño en `src/app/globals.css`, bloque `@theme`)
-- **GSAP + ScrollTrigger** (secciones fijadas, scroll horizontal, scrub), **Lenis** (smooth scroll) y **Motion** (Framer Motion) para microinteracciones
+- **Motion** (Framer Motion) y CSS para las animaciones, y **Lenis** para el smooth scroll
 - Fuentes autoalojadas con **Fontsource** (sin dependencia de Google Fonts)
 - `lucide-react` para iconos
 
@@ -41,12 +41,12 @@ src/
   app/                  rutas (App Router), metadata, sitemap, robots, OG image, api/
   components/
     core/               animación y UI reutilizable (SmoothScroll, SplitHeading, ScrubText,
-                        Reveal, Counter, Magnetic, TiltCard, Marquee, Cursor, Accordion,
+                        Reveal, Counter, Magnetic, Marquee,
                         ContactForm, WhatsAppButton…)
     layout/             Header, Footer, Logo, Preloader
     sections/           secciones de cada página
   content/              ⭐ TODOS los textos y datos del sitio (editar aquí)
-  lib/                  utilidades (cn, gsap, intro, useMediaQuery)
+  lib/                  utilidades (cn, intro)
 ```
 
 ## Formulario de contacto
@@ -70,8 +70,7 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 
 ## Accesibilidad y rendimiento
 
-- Respeta `prefers-reduced-motion` (desactiva smooth scroll, cursor, preloader y animaciones pesadas).
-- Cursor personalizado solo en dispositivos con mouse.
+- Respeta `prefers-reduced-motion` (desactiva smooth scroll, preloader y animaciones pesadas).
 - Enlace “Saltar al contenido”, foco visible, roles ARIA en tabs/acordeones.
 - SEO: metadata por página, Open Graph generado, JSON-LD, `sitemap.xml` y `robots.txt`.
 

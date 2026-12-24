@@ -20,7 +20,7 @@ export function MembershipTabs() {
 
   return (
     <div>
-      <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Información para asociarse">
+      <div className="grid grid-cols-2 gap-1 rounded-[28px] bg-paper p-1.5 sm:flex sm:gap-2 sm:overflow-x-auto sm:rounded-none sm:bg-transparent sm:p-0 sm:pb-2" role="tablist" aria-label="Información para asociarse">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -28,7 +28,7 @@ export function MembershipTabs() {
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={cn("relative shrink-0 rounded-full px-5 py-3 font-bold transition-colors", tab === t.key ? "text-white" : "bg-white text-graphite hover:text-ink")}
+            className={cn("relative shrink-0 rounded-full px-2 py-3 text-sm font-bold sm:px-5 sm:text-base transition-colors", tab === t.key ? "text-white" : "text-graphite sm:bg-white hover:text-ink")}
           >
             {tab === t.key && <motion.span layoutId="member-tab" className="absolute inset-0 rounded-full bg-ink" />}
             <span className="relative">{t.label}</span>
@@ -50,7 +50,7 @@ export function MembershipTabs() {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.04 }}
-              className="flex items-start gap-4 rounded-3xl bg-white p-6"
+              className="flex items-start gap-4 rounded-3xl border border-line bg-white p-5 md:p-6 md:last:odd:col-span-2"
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf"><Check className="h-4 w-4" /></span>
               <span className="pt-1.5 text-ink">{it}</span>
