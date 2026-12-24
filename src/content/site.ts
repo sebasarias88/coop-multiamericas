@@ -112,15 +112,15 @@ export const portfolio = {
   creditRequirements: [
     "Llevar como mínimo un año laborando en la empresa, con contrato a término indefinido o independiente con flujo de caja permanente.",
     "Presentar un codeudor que cumpla las mismas características del solicitante.",
-    "Si no tienes el ingreso o el tiempo en la empresa, debes cumplir los requisitos de estudiante no trabajador.",
   ],
   creditDocs: [
-    { doc: "Solicitud de afiliación", applicant: true, cosigner: false },
-    { doc: "Liquidación de matrícula (fotocopia)", applicant: true, cosigner: false },
+    { doc: "Solicitud de afiliación", applicant: true, cosigner: true },
     { doc: "Solicitud de crédito diligenciada", applicant: true, cosigner: true },
     { doc: "Documento de identidad (fotocopia)", applicant: true, cosigner: true },
     { doc: "Carta laboral (original)", applicant: true, cosigner: true },
     { doc: "Última colilla de pago", applicant: true, cosigner: true },
+    { doc: "Extractos bancarios (independientes)", applicant: true, cosigner: true },
+    { doc: "Visita de evaluación crediticia (independientes)", applicant: true, cosigner: true },
   ],
   insurance: [
     "Seguros para vehículo",
